@@ -7,20 +7,27 @@
   "scripts": {
     "build": "tsc",
     "watch": "tsc -w",
+    "bundle": "esbuild src/lambdas/starter.ts --bundle --platform=node --target=node22 --outfile=dist/lambdas/starter/index.js && esbuild src/lambdas/durable.ts --bundle --platform=node --target=node22 --outfile=dist/lambdas/durable/index.js",
     "test": "jest",
     "cdk": "cdk"
   },
   "devDependencies": {
+    "@types/aws-lambda": "^8.10.161",
     "@types/jest": "^30",
     "@types/node": "^24.10.1",
+    "aws-cdk": "2.1114.1",
     "jest": "^30",
     "ts-jest": "^29",
-    "aws-cdk": "2.1114.1",
     "ts-node": "^10.9.2",
     "typescript": "~5.9.3"
   },
   "dependencies": {
+    "@aws-cdk/aws-apigatewayv2-alpha": "^2.114.1-alpha.0",
+    "@aws-cdk/aws-apigatewayv2-integrations-alpha": "^2.114.1-alpha.0",
+    "@aws-sdk/client-lambda": "^3.1019.0",
+    "@aws/durable-execution-sdk-js": "^1.1.0",
     "aws-cdk-lib": "^2.244.0",
-    "constructs": "^10.5.0"
+    "constructs": "^10.5.0",
+    "esbuild": "^0.27.4"
   }
 }
