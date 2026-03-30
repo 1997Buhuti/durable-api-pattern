@@ -6,13 +6,7 @@ const lambdaClient = new LambdaClient({});
 const ORCHESTRATOR_FUNCTION_NAME = process.env.ORCHESTRATOR_FUNCTION_NAME;
 
 /**
- * The 'Shim' or 'Starter' Lambda.
- * 
- * Purpose:
- * 1. Receive the HTTP request from API Gateway.
- * 2. Trigger the Durable Orchestrator asynchronously to bypass 
- *    the 29-second API Gateway timeout.
- * 3. Return a 202 Accepted response immediately.
+ * The 'Starter' Lambda.
  */
 export const handler: APIGatewayProxyHandlerV2 = async (event) => {
   console.log("Starter received request:", JSON.stringify(event));
@@ -21,7 +15,6 @@ export const handler: APIGatewayProxyHandlerV2 = async (event) => {
   console.log(`Initiating Durable Execution: ${executionId}`);
 
   try {
-    // Invoke the Orchestrator ASYNCHRONOUSLY
     const command = new InvokeCommand({
       FunctionName: ORCHESTRATOR_FUNCTION_NAME,
       InvocationType: "Event", // This is the key for 'Fire and Forget'
@@ -43,7 +36,7 @@ export const handler: APIGatewayProxyHandlerV2 = async (event) => {
       body: JSON.stringify({
         message: "Request accepted. Durable processing started.",
         executionId: executionId,
-        statusUrl: `/status/${executionId}` // Placeholder for future status check
+        statusUrl: `/status/${executionId}`
       }),
     };
   } catch (error) {

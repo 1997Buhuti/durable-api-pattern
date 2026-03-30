@@ -1,8 +1,55 @@
+# Compiled output
 *.js
 !jest.config.js
 *.d.ts
-node_modules
+dist/
+build/
+
+# Dependency directories
+node_modules/
+jspm_packages/
 
 # CDK asset staging directory
 .cdk.staging
-cdk.out
+cdk.out/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Optional IDE profiles
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Optional REPL history
+.node_repl_history
+
+# Secret files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+.aws/
+secret*
